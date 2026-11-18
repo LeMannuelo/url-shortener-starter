@@ -8,8 +8,8 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 # TODO: esto no debería estar aquí
-DB_PASSWORD = "***REMOVED***"
-SHARED_SECRET = "***REMOVED***"
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "***REMOVED***")
+SHARED_SECRET = os.environ.get("SHARED_SECRET", "***REMOVED***")
 
 DB_HOST = os.environ.get("DB_HOST", "localhost")
 DB_NAME = os.environ.get("DB_NAME", "shortener")
