@@ -6,8 +6,9 @@ import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse
 
-# TODO: esto no debería estar aquí
-SHARED_SECRET = os.environ.get("SHARED_SECRET", "***REMOVED***")
+# Los secretos llegan solo por variables de entorno (en la nube, desde Secret Manager).
+# Si faltan, la app no arranca: es mejor fallar que correr con un valor conocido.
+SHARED_SECRET = os.environ["SHARED_SECRET"]
 BACKEND_URL = os.environ["BACKEND_URL"].rstrip("/")
 
 STATIC_DIR = Path(__file__).parent / "static"
