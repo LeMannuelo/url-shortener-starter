@@ -1,0 +1,13 @@
+# Receta de Cloud Build para construir una imagen y subirla a Artifact Registry.
+# La usa imagenes.tf; _IMAGEN llega como sustitución desde Terraform.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--tag", "${_IMAGEN}", "."]
+
+images:
+  - "${_IMAGEN}"
+
+options:
+  # Con una cuenta de servicio propia, los logs deben ir a Cloud Logging
+  # (o a un bucket que indiquemos); así no se crea ningún bucket fuera de Terraform.
+  logging: CLOUD_LOGGING_ONLY
