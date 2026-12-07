@@ -41,6 +41,10 @@ resource "google_sql_database_instance" "main" {
 resource "google_sql_database" "app" {
   name     = "shortener"
   instance = google_sql_database_instance.main.name
+
+  # El usuario es dueño de la tabla "links" y Postgres no deja borrar un usuario dueño de objetos.
+  # Con esta dependencia, "terraform destroy" borra primero la base (con su tabla) y luego el usuario.
+  depends_on = [google_sql_user.app]
 }
 
 resource "google_sql_user" "app" {
