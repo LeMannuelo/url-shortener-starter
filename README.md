@@ -335,3 +335,45 @@ incluye revisiones adicionales a las de la tabla. Sacar 100 en el autocalificado
 garantiza la nota final.
 
 Al terminar la evaluación, el proyecto se borra (sección 5).
+
+---
+
+## Uso de IA
+
+**Herramienta.** Claude Code (modelo Claude Opus 5.5, de Anthropic), usado como extensión de VS Code con
+acceso a la terminal de nuestro equipo de trabajo.
+
+**Enfoque.** Trabajamos con un enfoque *AI first*: la IA fue la herramienta principal del proyecto y escribió la
+mayor parte del código, la configuración y los comandos. Le solicitamos que lo hiciéramos juntos y paso a paso, con
+el objetivo de aprender la arquitectura y el despliegue de la aplicación, no solo de obtener el resultado. En
+cada fase la IA proponía y explicaba el porqué; luego decidíamos, revisábamos y preguntábamos lo que no entendíamos.
+
+**Qué hizo la IA**
+
+- Analizar el repositorio y el autocalificador, y proponer el plan por fases y la arquitectura (Cloud Run,
+  Cloud SQL, Secret Manager, Artifact Registry y Cloud Build).
+- Encontrar las trampas con herramientas: secretos en el código y en el historial de git (gitleaks) y
+  dependencias vulnerables (pip-audit), incluida una en las dependencias de desarrollo (pytest).
+- Escribir los cambios al código (secretos solo por variables de entorno, dependencias actualizadas), los
+  Dockerfiles, el pipeline de GitHub Actions y todo el Terraform.
+- Reescribir el historial de git con git-filter-repo para quitar los secretos de los commits anteriores.
+- Ejecutar y verificar: pruebas locales y con Docker, `terraform plan` y `apply`, pruebas de la aplicación
+  desplegada, el autocalificador y una destrucción y recreación completa desde cero.
+
+**Qué hicimos**
+
+- **Definimos la forma de trabajo**: un enfoque *AI first* orientado al aprendizaje, avanzando por fases y
+  sin pasar a la siguiente hasta entender la anterior.
+- **Preparamos la base en Google Cloud**: el proyecto, la cuenta de facturación, la alerta de presupuesto y el
+  bucket del *state*, y activamos GitHub Actions en el repositorio.
+- **Tomamos las decisiones de arquitectura**: evaluamos el plan propuesto y elegimos el diseño (backend
+  público protegido por el secreto compartido, imágenes construidas desde Terraform y reescritura del
+  historial para eliminar los secretos).
+- **Supervisamos y validamos cada fase**: revisamos los cambios, cuestionamos lo que no nos quedaba claro y
+  pedimos explicaciones de cada componente (Cloud Run, Cloud SQL, Secret Manager, Terraform y el pipeline)
+  antes de avanzar.
+  
+**Observaciones**
+
+- La IA cometió errores que se detectaron al verificar y se corrigieron: comillas que `cmd` de Windows pasaba
+  a `gcloud` desde Terraform, y un cambio fantasma en las reglas de limpieza de Artifact Registry.
