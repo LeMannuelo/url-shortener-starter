@@ -1,0 +1,9 @@
+# Configuración de ruff (linter de Python).
+# Las reglas se declaran explícitamente para que el resultado no cambie cuando
+# una versión nueva de ruff cambie sus valores por defecto.
+line-length = 120
+target-version = "py311"
+
+[lint]
+# E/W: estilo PEP 8 (pycodestyle)   F: errores lógicos (pyflakes)
+select = ["E", "W", "F"]
